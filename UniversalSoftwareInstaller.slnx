@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/UniversalSoftwareInstaller.Core/UniversalSoftwareInstaller.Core.csproj" />
+    <Project Path="src/UniversalSoftwareInstaller.Infrastructure/UniversalSoftwareInstaller.Infrastructure.csproj" />
+    <Project Path="src/UniversalSoftwareInstaller.Desktop/UniversalSoftwareInstaller.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/UniversalSoftwareInstaller.SmokeTests/UniversalSoftwareInstaller.SmokeTests.csproj" />
+  </Folder>
+</Solution>

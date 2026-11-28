@@ -1,0 +1,87 @@
+<Window x:Class="UniversalSoftwareInstaller.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:UniversalSoftwareInstaller.Desktop.ViewModels"
+        xmlns:views="clr-namespace:UniversalSoftwareInstaller.Desktop.Views"
+        Title="Universal Software Installer" Width="1180" Height="760" MinWidth="830" MinHeight="560"
+        Icon="pack://application:,,,/UniversalSoftwareInstaller;component/Assets/InstallerIcon.ico"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True"
+        Background="{DynamicResource PageBrush}" Foreground="{DynamicResource TextBrush}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14">
+    <Window.Resources>
+        <DataTemplate x:Key="Dashboard"><views:DashboardView /></DataTemplate>
+        <DataTemplate x:Key="Search"><views:SearchView /></DataTemplate>
+        <DataTemplate x:Key="Queue"><views:QueueView /></DataTemplate>
+        <DataTemplate x:Key="Progress"><views:ProgressView /></DataTemplate>
+        <DataTemplate x:Key="Installed"><views:InstalledView /></DataTemplate>
+        <DataTemplate x:Key="Profiles"><views:ProfilesView /></DataTemplate>
+        <DataTemplate x:Key="Settings"><views:SettingsView /></DataTemplate>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Background="{DynamicResource SidebarBrush}" Padding="15,24,15,18">
+            <DockPanel LastChildFill="True">
+                <Grid DockPanel.Dock="Top" Margin="6,1,4,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image Width="42" Height="42" RenderOptions.BitmapScalingMode="HighQuality"
+                           Source="{Binding Icon, RelativeSource={RelativeSource AncestorType=Window}}" />
+                    <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap"
+                               FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource SidebarTextBrush}">Universal Software<LineBreak />Installer</TextBlock>
+                </Grid>
+                <ListBox ItemsSource="{Binding Navigation}" SelectedItem="{Binding SelectedPage, Mode=TwoWay}"
+                         Background="Transparent" BorderThickness="0" Padding="0"
+                         AutomationProperties.Name="Navigation"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         ItemContainerStyle="{StaticResource NavigationItem}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:NavigationItem}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Icon}" FontFamily="Segoe MDL2 Assets"
+                                           Width="24" FontSize="15" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <ContentControl Content="{Binding}" Margin="32,26,32,32" MaxWidth="1280"
+                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Top">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl">
+                        <Setter Property="ContentTemplate" Value="{StaticResource Dashboard}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SelectedPage.Page}" Value="{x:Static vm:Page.Search}">
+                                <Setter Property="ContentTemplate" Value="{StaticResource Search}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding SelectedPage.Page}" Value="{x:Static vm:Page.Queue}">
+                                <Setter Property="ContentTemplate" Value="{StaticResource Queue}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding SelectedPage.Page}" Value="{x:Static vm:Page.Progress}">
+                                <Setter Property="ContentTemplate" Value="{StaticResource Progress}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding SelectedPage.Page}" Value="{x:Static vm:Page.Installed}">
+                                <Setter Property="ContentTemplate" Value="{StaticResource Installed}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding SelectedPage.Page}" Value="{x:Static vm:Page.Profiles}">
+                                <Setter Property="ContentTemplate" Value="{StaticResource Profiles}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding SelectedPage.Page}" Value="{x:Static vm:Page.Settings}">
+                                <Setter Property="ContentTemplate" Value="{StaticResource Settings}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </ScrollViewer>
+    </Grid>
+</Window>

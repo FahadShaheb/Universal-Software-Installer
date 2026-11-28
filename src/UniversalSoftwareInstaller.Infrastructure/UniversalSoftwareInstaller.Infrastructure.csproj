@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../UniversalSoftwareInstaller.Core/UniversalSoftwareInstaller.Core.csproj" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
+    <EmbeddedResource Include="Persistence/Migrations/*.sql" />
+    <InternalsVisibleTo Include="UniversalSoftwareInstaller.SmokeTests" />
+  </ItemGroup>
+</Project>

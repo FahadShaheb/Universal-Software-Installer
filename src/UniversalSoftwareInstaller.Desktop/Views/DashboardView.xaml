@@ -1,0 +1,103 @@
+<UserControl x:Class="UniversalSoftwareInstaller.Desktop.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:UniversalSoftwareInstaller.Desktop.ViewModels">
+    <StackPanel>
+        <TextBlock Text="Welcome" Style="{StaticResource PageTitle}" />
+        <TextBlock Text="Plan your Windows setup and keep track of your apps."
+                   Style="{StaticResource Description}" Margin="0,4,0,20" />
+
+        <Button Style="{StaticResource OutlineButton}" Padding="14,11" HorizontalContentAlignment="Stretch"
+                Command="{Binding Navigate}" CommandParameter="{x:Static vm:Page.Search}"
+                AutomationProperties.Name="Open software search">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="26" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="20" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" HorizontalAlignment="Left" />
+                <TextBlock Grid.Column="1" Text="Search for software" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="2" Text="&#xE72A;" Style="{StaticResource Icon}" />
+            </Grid>
+        </Button>
+
+        <UniformGrid Columns="3" Margin="0,18,0,0">
+            <Border Style="{StaticResource Surface}" Margin="0,0,9,0" Padding="15">
+                <StackPanel>
+                    <Border Style="{StaticResource IconTile}">
+                        <TextBlock Text="&#xE8FD;" Style="{StaticResource Icon}" />
+                    </Border>
+                    <TextBlock Text="{Binding Snapshot.PendingCount}" Style="{StaticResource Count}" Margin="0,7,0,0" />
+                    <TextBlock Text="Pending" Style="{StaticResource Description}" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Surface}" Margin="4,0" Padding="15">
+                <StackPanel>
+                    <Border Style="{StaticResource IconTile}">
+                        <TextBlock Text="&#xE73E;" Style="{StaticResource Icon}" />
+                    </Border>
+                    <TextBlock Text="{Binding Snapshot.Installed.Count}" Style="{StaticResource Count}" Margin="0,7,0,0" />
+                    <TextBlock Text="Installed apps" Style="{StaticResource Description}" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Surface}" Margin="9,0,0,0" Padding="15">
+                <StackPanel>
+                    <Border Style="{StaticResource IconTile}">
+                        <TextBlock Text="&#xE783;" Style="{StaticResource Icon}" />
+                    </Border>
+                    <TextBlock Text="{Binding Snapshot.FailedCount}" Style="{StaticResource Count}" Margin="0,7,0,0" />
+                    <TextBlock Text="Failed attempts" Style="{StaticResource Description}" />
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <Grid Margin="0,18,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*" />
+                <ColumnDefinition Width="14" />
+                <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Surface}">
+                <StackPanel>
+                    <TextBlock Text="Recently installed" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="Apps you install here will appear in your history." Margin="0,8,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource Description}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding LatestInstallations.Count}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <ItemsControl ItemsSource="{Binding LatestInstallations}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="0,9,0,0" Margin="0,8,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource Emphasis}" />
+                                        <TextBlock Text="{Binding InstalledLocallyAt, StringFormat=d}" Style="{StaticResource Description}" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button Content="View installation history" Style="{StaticResource OutlineButton}" HorizontalAlignment="Left"
+                            Margin="0,16,0,0" Command="{Binding Navigate}" CommandParameter="{x:Static vm:Page.Installed}" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource Surface}">
+                <StackPanel>
+                    <TextBlock Text="Saved profiles" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{Binding Snapshot.Profiles.Count, StringFormat='Available profiles: {0}'}"
+                               Style="{StaticResource Description}" Margin="0,8,0,0" />
+                    <Button Content="Browse profiles" Style="{StaticResource ActionButton}" HorizontalAlignment="Left"
+                            Margin="0,16,0,0" Command="{Binding Navigate}" CommandParameter="{x:Static vm:Page.Profiles}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </StackPanel>
+</UserControl>
