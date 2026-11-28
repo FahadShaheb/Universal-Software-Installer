@@ -13,6 +13,20 @@ This release covers the WinGet community catalog. It requires the current Micros
 
 In **Saved profiles**, choose **Search for profile apps** to review matches for a collection before adding them to the queue.
 
+## Screenshots
+
+### Software search
+
+![WinGet search results for OBS Studio with package details and install controls](docs/screenshots/software-search.png)
+
+### Dashboard
+
+![Dashboard with installation counts, recent activity, and quick access to profiles](docs/screenshots/dashboard.png)
+
+### Saved profiles in dark mode
+
+![Windows Fresh Install profile with apps grouped by category](docs/screenshots/saved-profiles.png)
+
 ## Architecture
 
 The [technical architecture](docs/architecture.md) covers project layout, module responsibilities, schema, search and install workflows, verification and the full roadmap. The [initial migration](src/UniversalSoftwareInstaller.Infrastructure/Persistence/Migrations/001_initial.sql) defines the schema and starter profile.
